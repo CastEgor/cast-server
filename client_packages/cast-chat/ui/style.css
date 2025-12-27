@@ -1,0 +1,60 @@
+*,
+body,
+html {
+  margin: 0;
+  padding: 0;
+}
+
+body,
+html {
+  overflow: hidden;
+  -webkit-font-smoothing: antialiased;
+  font-family: Arial, sans-serif;
+}
+
+#chat {
+  width: 800px;
+  line-height: 24px;
+  font-weight: 700;
+  text-shadow: 1px 1px 0 #000, -1px -1px 0 #000,
+               1px -1px 0 #000, -1px 1px 0 #000,
+               1px 1px 0 #000;
+  font-size: 16px;
+  margin-left: 15px;
+  color: #fff;
+}
+
+/* список сообщений, перевёрнутый, чтобы новые были внизу [web:1065] */
+#chat_messages {
+  height: 285px;
+  margin-top: 2vh;
+  padding: 10px 20px;
+  list-style: none;
+  overflow: auto;
+  transform: rotate(180deg);
+}
+
+#chat_messages > li {
+  transform: rotate(-180deg);
+}
+
+#chat_msg {
+  color: #fff;
+  background-color: rgba(32, 32, 32, 0.75);
+  outline: 0;
+  border: none;
+  font-size: 14px;
+  line-height: 35px;
+  width: 35vw;
+  padding: 5px 5px 5px 15px;
+}
+
+/* скроллбар */
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.3);
+  border-radius: 20px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.65);
+}

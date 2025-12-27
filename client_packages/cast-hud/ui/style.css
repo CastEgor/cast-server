@@ -1,0 +1,187 @@
+body{
+  margin:0;
+  overflow:hidden;
+  background:transparent;
+  font-family:Arial,sans-serif;
+  color:#fff;
+}
+
+/* ДАТА/ВРЕМЯ — прямо над левым краем миникарты */
+.mapTime{
+  position:absolute;
+  left:320px;      /* правее */
+  bottom:140px;    /* чуть выше */
+  z-index:50;
+  font-size:12px;
+  font-weight:800;
+  padding:6px 10px;
+  border-radius:10px;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.08);
+  pointer-events:none;
+}
+
+/* надпись справа сверху */
+.brandTopRight{
+  position:absolute;
+  top:18px;
+  right:18px;
+  z-index:40;
+  text-align:right;
+}
+
+.brand{
+  font-weight:900;
+  opacity:.85;
+  line-height:1.05;
+}
+
+.brand span{
+  font-weight:700;
+  font-size:11px;
+  opacity:.85;
+}
+
+/* правая панель */
+.rightPanel{
+  position:absolute;
+  top:90px;
+  right:18px;
+  width:320px;
+  z-index:30;
+}
+
+.quest{
+  background:rgba(0,0,0,.55);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:12px;
+}
+
+.questTitle{
+  font-weight:800;
+  color:#ffb100;
+  margin-bottom:8px;
+}
+
+.questText{
+  font-size:13px;
+  line-height:1.25;
+  opacity:.95;
+}
+
+.questBtn{
+  margin-top:10px;
+  width:100%;
+  border:0;
+  border-radius:8px;
+  padding:10px 12px;
+  background:#ffb100;
+  color:#1b1b1b;
+  font-weight:800;
+}
+
+.keys{
+  margin-top:10px;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:10px;
+}
+
+.keyRow{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:6px 0;
+  border-bottom:1px solid rgba(255,255,255,.06);
+  font-size:13px;
+}
+
+.keyRow:last-child{
+  border-bottom:0;
+}
+
+.k{
+  background:rgba(255,255,255,.12);
+  padding:2px 8px;
+  border-radius:6px;
+  font-weight:800;
+}
+
+.bonus{
+  margin-top:10px;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(0,255,100,.25);
+  border-radius:10px;
+  padding:10px;
+}
+
+.bonusTitle{
+  font-weight:800;
+  color:#4cff7a;
+  margin-bottom:6px;
+}
+
+.bonusText{
+  font-size:12px;
+  opacity:.9;
+}
+
+/* НИЗ СЛЕВА (баланс/роль, голос) — под миникартой, ровно по левому краю времени */
+.bottomLeft{
+  position:absolute;
+  left:320px;      /* как у mapTime */
+  bottom:45px;     /* немного выше низа экрана */
+  z-index:40;
+}
+
+.mic{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background:rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.08);
+  border-radius:10px;
+  padding:8px 10px;
+  width:170px;
+}
+
+.micIcon{
+  width:24px;
+  height:24px;
+  border-radius:6px;
+  background:rgba(255,255,255,.16);
+}
+
+.micText{
+  font-size:12px;
+}
+
+.hint{
+  opacity:.7;
+  margin-top:2px;
+}
+
+.status{
+  display:flex;
+  gap:10px;
+  margin-top:10px;
+}
+
+.chip{
+  padding:7px 10px;
+  border-radius:8px;
+  font-weight:800;
+  font-size:12px;
+  border:1px solid rgba(255,255,255,.08);
+  background:rgba(0,0,0,.45);
+}
+
+.chip.green{
+  border-color:rgba(0,255,120,.28);
+}
+
+.chip.red{
+  border-color:rgba(255,80,80,.28);
+}

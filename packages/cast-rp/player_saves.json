@@ -1,0 +1,133 @@
+{
+  "castegorik": {
+    "pos": {
+      "x": 21.823009490966797,
+      "y": -0.34467118978500366,
+      "z": 70.22846221923828
+    },
+    "heading": -152.1599884033203,
+    "dimension": 0,
+    "money": 0,
+    "rp_name": "Егор Кастиков",
+    "model": 1885233650,
+    "outfit": {
+      "clothes": [
+        {
+          "component": 0,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 1,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 2,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 3,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 4,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 5,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 6,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 7,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 8,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 9,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 10,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        },
+        {
+          "component": 11,
+          "drawable": 0,
+          "texture": 0,
+          "palette": 0
+        }
+      ],
+      "props": [
+        {
+          "prop": 0,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 1,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 2,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 3,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 4,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 5,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 6,
+          "drawable": -1,
+          "texture": -1
+        },
+        {
+          "prop": 7,
+          "drawable": -1,
+          "texture": -1
+        }
+      ]
+    },
+    "updatedAt": 1766843249588
+  }
+}

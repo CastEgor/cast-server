@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- дата/время ОТДЕЛЬНО (двигается отдельно) -->
+  <div class="mapTime" id="mapTime">00:00 | 00.00</div>
+
+  <!-- надпись сверху справа -->
+  <div class="brandTopRight">
+    <div class="brand">CAST<br><span>HUD</span></div>
+  </div>
+
+  <!-- правая панель -->
+  <div class="rightPanel">
+    <div class="quest">
+      <div class="questTitle">Задания</div>
+      <div class="questText" id="questText">—</div>
+      <button class="questBtn" id="questBtn">Продолжить маршрут</button>
+    </div>
+
+    <div class="keys">
+      <div class="keyRow"><span>Телефон</span><span class="k">F2</span></div>
+      <div class="keyRow"><span>Чат</span><span class="k">T</span></div>
+      <div class="keyRow"><span>Инвентарь</span><span class="k">TAB</span></div>
+      <div class="keyRow"><span>Настройки</span><span class="k">F10</span></div>
+      <div class="keyRow"><span>Взаимодействие</span><span class="k">E</span></div>
+      <div class="keyRow"><span>Микрофон</span><span class="k">N</span></div>
+    </div>
+
+    <div class="bonus">
+      <div class="bonusTitle">Бонус</div>
+      <div class="bonusText" id="bonusText">—</div>
+    </div>
+  </div>
+
+  <!-- плашки у миникарты -->
+  <div class="bottomLeft">
+    <div class="mic">
+      <div class="micIcon"></div>
+      <div class="micText">
+        <div id="voiceMode">Обычный</div>
+        <div class="hint">N</div>
+      </div>
+    </div>
+
+    <div class="status">
+      <div class="chip green" id="cashChip">₽ 0</div>
+      <div class="chip red" id="roleChip">ГРАЖДАНИН</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <link rel="stylesheet" href="style.css" />
+  <title>CAST Phone</title>
+</head>
+<body>
+  <div class="phone">
+    <div class="frame">
+      <div class="notch"></div>
+
+      <div class="status">
+        <div class="time" id="time">--:--</div>
+        <div class="icons">
+          <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+          <span class="battery"><i id="batFill"></i></span>
+        </div>
+      </div>
+
+      <div class="screen">
+        <section class="view" id="viewHome">
+          <div class="profile">
+            <div class="name" id="pName">Игрок</div>
+            <div class="sub" id="pId">ID: 0</div>
+            <div class="jsok" id="jsok">JS: --</div>
+          </div>
+
+          <div class="grid">
+            <button class="app" data-open="sms">
+              <div class="appIcon aSms">
+                <svg viewBox="0 0 24 24"><path d="M4 6h16v10H7l-3 3V6z" fill="currentColor"/></svg>
+              </div>
+              <div class="appLabel">SMS</div>
+            </button>
+
+            <button class="app" data-open="contacts">
+              <div class="appIcon aContacts">
+                <svg viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5z" fill="currentColor"/></svg>
+              </div>
+              <div class="appLabel">Контакты</div>
+            </button>
+
+            <button class="app" data-open="gps">
+              <div class="appIcon aGps">
+                <svg viewBox="0 0 24 24"><path d="M12 2l4 8-4 12-4-12 4-8zm0 4.3L10.7 9h2.6L12 6.3z" fill="currentColor"/></svg>
+              </div>
+              <div class="appLabel">GPS</div>
+            </button>
+
+            <button class="app" data-open="bank">
+              <div class="appIcon aBank">
+                <svg viewBox="0 0 24 24"><path d="M12 2 2 7v2h20V7L12 2zM4 11v9h3v-9H4zm6 0v9h4v-9h-4zm7 0v9h3v-9h-3z" fill="currentColor"/></svg>
+              </div>
+              <div class="appLabel">Банк</div>
+            </button>
+
+            <button class="app" data-open="settings">
+              <div class="appIcon aSettings">
+                <svg viewBox="0 0 24 24"><path d="M19.4 13a7.7 7.7 0 0 0 0-2l2-1.6-2-3.4-2.3.9a7.5 7.5 0 0 0-1.7-1L15 3h-6l-.2 2.9a7.5 7.5 0 0 0-1.7 1L4.8 6 2.8 9.4 4.8 11a7.7 7.7 0 0 0 0 2l-2 1.6 2 3.4 2.3-.9a7.5 7.5 0 0 0 1.7 1L9 21h6l.2-2.9a7.5 7.5 0 0 0 1.7-1l2.3.9 2-3.4-1.8-1.6zM12 15.2A3.2 3.2 0 1 1 15.2 12 3.2 3.2 0 0 1 12 15.2z" fill="currentColor"/></svg>
+              </div>
+              <div class="appLabel">Настройки</div>
+            </button>
+          </div>
+
+          <div class="dock">
+            <button class="dockBtn" id="btnClose">Закрыть</button>
+          </div>
+        </section>
+
+        <section class="view hidden" id="viewSms">
+          <div class="head">
+            <button class="back" data-back="1">←</button>
+            <div class="title">SMS</div>
+          </div>
+
+          <div class="card list" id="smsList"></div>
+
+          <div class="form">
+            <input class="in" id="smsTo" placeholder="ID игрока" />
+            <input class="in" id="smsText" placeholder="Текст" />
+            <button class="btn" id="smsSend">Отправить</button>
+          </div>
+        </section>
+
+        <section class="view hidden" id="viewContacts">
+          <div class="head">
+            <button class="back" data-back="1">←</button>
+            <div class="title">Контакты</div>
+          </div>
+
+          <div class="card list" id="contactsList"></div>
+        </section>
+
+        <section class="view hidden" id="viewGps">
+          <div class="head">
+            <button class="back" data-back="1">←</button>
+            <div class="title">GPS</div>
+          </div>
+
+          <div class="card">
+            <div class="row">
+              <button class="btn ghost" data-gps="440.2,-981.2">ПД (пример)</button>
+              <button class="btn ghost" data-gps="-75.0,-818.0">Площадь (пример)</button>
+            </div>
+
+            <div class="row">
+              <input class="in" id="gpsX" placeholder="X" />
+              <input class="in" id="gpsY" placeholder="Y" />
+            </div>
+            <button class="btn" id="gpsSet">Поставить метку</button>
+          </div>
+        </section>
+
+        <section class="view hidden" id="viewBank">
+          <div class="head">
+            <button class="back" data-back="1">←</button>
+            <div class="title">Банк</div>
+          </div>
+
+          <div class="card">
+            <div class="kv">
+              <div class="k">Баланс</div>
+              <div class="v" id="bankBalance">₽ 0</div>
+            </div>
+
+            <div class="row">
+              <input class="in" id="bankTo" placeholder="ID игрока" />
+              <input class="in" id="bankAmount" placeholder="Сумма" />
+            </div>
+            <button class="btn" id="bankSend">Перевести</button>
+          </div>
+        </section>
+
+        <section class="view hidden" id="viewSettings">
+          <div class="head">
+            <button class="back" data-back="1">←</button>
+            <div class="title">Настройки</div>
+          </div>
+
+          <div class="card">
+            <button class="btn ghost" id="btnToggleByF2">F2: toggle</button>
+            <div class="note">ESC/Закрыть — закрывают телефон.</div>
+          </div>
+        </section>
+      </div>
+
+      <div class="homebar"></div>
+    </div>
+  </div>
+
+  <script>
+    function $(id){ return document.getElementById(id); }
+
+    function pad(n){
+      n = Number(n) || 0;
+      return (n < 10 ? '0' : '') + n;
+    }
+
+    function escapeHtml(s){
+      s = String(s == null ? '' : s);
+      return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+    }
+
+    var views = ['Home','Sms','Contacts','Gps','Bank','Settings'];
+
+    function show(viewName){
+      for (var i=0;i<views.length;i++){
+        var v = views[i];
+        var el = $('view' + v);
+        if (!el) continue;
+
+        var needHidden = (v !== viewName);
+        if (needHidden){
+          if (el.className.indexOf('hidden') === -1) el.className += ' hidden';
+        } else {
+          el.className = el.className.replace(/\bhidden\b/g,'').replace(/\s{2,}/g,' ').trim();
+        }
+      }
+    }
+
+    function startClock(){
+      var el = $('time');
+      if (!el) return;
+
+      function tick(){
+        var d = new Date();
+        el.textContent = pad(d.getHours()) + ':' + pad(d.getMinutes());
+      }
+
+      tick();
+      setInterval(tick, 500);
+    }
+
+    function addSms(from, text){
+      var list = $('smsList');
+      if (!list) return;
+
+      var item = document.createElement('div');
+      item.className = 'msg';
+      item.innerHTML = '<div class="from">' + escapeHtml(from) + '</div><div class="text">' + escapeHtml(text) + '</div>';
+
+      if (list.firstChild) list.insertBefore(item, list.firstChild);
+      else list.appendChild(item);
+    }
+
+    function init(){
+      var jsok = $('jsok');
+      if (jsok) jsok.textContent = 'JS: OK';
+
+      startClock();
+
+      var apps = document.querySelectorAll('.app');
+      for (var i=0;i<apps.length;i++){
+        (function(btn){
+          btn.addEventListener('click', function(){
+            var open = btn.getAttribute('data-open');
+            if (open === 'sms') return show('Sms');
+            if (open === 'contacts') return show('Contacts');
+            if (open === 'gps') return show('Gps');
+            if (open === 'bank') return show('Bank');
+            if (open === 'settings') return show('Settings');
+          });
+        })(apps[i]);
+      }
+
+      var backs = document.querySelectorAll('[data-back="1"]');
+      for (var j=0;j<backs.length;j++){
+        backs[j].addEventListener('click', function(){ show('Home'); });
+      }
+
+      var btnClose = $('btnClose');
+      if (btnClose){
+        btnClose.addEventListener('click', function(){
+          if (typeof mp !== 'undefined') mp.trigger('phone:close');
+        });
+      }
+
+      var smsSend = $('smsSend');
+      if (smsSend){
+        smsSend.addEventListener('click', function(){
+          var to = Number(($('smsTo') && $('smsTo').value) || 0);
+          var text = String(($('smsText') && $('smsText').value) || '').trim();
+          if (!to || !text) return;
+
+          if (typeof mp !== 'undefined') mp.trigger('cef:phone:sms', to, text);
+          addSms('Вы -> ' + to, text);
+          if ($('smsText')) $('smsText').value = '';
+        });
+      }
+
+      var gpsBtns = document.querySelectorAll('[data-gps]');
+      for (var k=0;k<gpsBtns.length;k++){
+        (function(b){
+          b.addEventListener('click', function(){
+            var parts = String(b.getAttribute('data-gps')).split(',');
+            var x = Number(parts[0]);
+            var y = Number(parts[1]);
+            if (typeof mp !== 'undefined') mp.trigger('cef:phone:gps', x, y);
+          });
+        })(gpsBtns[k]);
+      }
+
+      var gpsSet = $('gpsSet');
+      if (gpsSet){
+        gpsSet.addEventListener('click', function(){
+          var x = Number(($('gpsX') && $('gpsX').value) || NaN);
+          var y = Number(($('gpsY') && $('gpsY').value) || NaN);
+          if (!isFinite(x) || !isFinite(y)) return;
+          if (typeof mp !== 'undefined') mp.trigger('cef:phone:gps', x, y);
+        });
+      }
+
+      var bankSend = $('bankSend');
+      if (bankSend){
+        bankSend.addEventListener('click', function(){
+          var to = Number(($('bankTo') && $('bankTo').value) || 0);
+          var amount = Number(($('bankAmount') && $('bankAmount').value) || 0);
+          if (!to || amount <= 0) return;
+          if (typeof mp !== 'undefined') mp.trigger('cef:phone:transfer', to, amount);
+        });
+      }
+
+      var btnToggle = $('btnToggleByF2');
+      if (btnToggle){
+        btnToggle.addEventListener('click', function(){
+          if (typeof mp !== 'undefined') mp.trigger('cef:phone:toggle');
+        });
+      }
+
+      document.addEventListener('keydown', function(e){
+        if (!e) return;
+        if (e.key === 'Escape' && typeof mp !== 'undefined') mp.trigger('phone:close');
+        if (e.key === 'F2' && typeof mp !== 'undefined') mp.trigger('cef:phone:toggle');
+      });
+
+      show('Home');
+    }
+
+    document.addEventListener('DOMContentLoaded', init);
+
+    window.phoneSetState = function(data){
+      if (!data) return;
+      if (data.name != null && $('pName')) $('pName').textContent = String(data.name);
+      if (data.id != null && $('pId')) $('pId').textContent = 'ID: ' + String(data.id);
+      if (data.money != null && $('bankBalance')) $('bankBalance').textContent = '₽ ' + String(data.money);
+    };
+
+    window.phoneIncomingSms = function(from, text){
+      addSms(from || 'Неизвестно', text || '');
+      show('Sms');
+    };
+  </script>
+</body>
+</html>

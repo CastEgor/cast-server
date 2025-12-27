@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8" />
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="wrap" class="hidden">
+    <div class="tablet">
+      <div class="top">
+        <div class="title">Планшет (F3)</div>
+        <div class="sub" id="sub"></div>
+      </div>
+
+      <div class="tabs">
+        <button data-tab="faction">Фракция</button>
+        <button data-tab="admin" id="adminTabBtn" class="hidden">Админ</button>
+      </div>
+
+      <div class="content">
+        <div class="tab" id="tab-faction">
+          <div class="box">
+            <div class="row">
+              <div>Фракция ID: <b id="fid">0</b></div>
+              <div>Ранг: <b id="rank">—</b></div>
+            </div>
+            <button id="hire">Нанять ближайшего (до 3м)</button>
+            <div class="hint">Наём доступен с ранга 4+ (примерная логика).</div>
+          </div>
+        </div>
+
+        <div class="tab hidden" id="tab-admin">
+          <div class="box">
+            <div class="h">Выдать деньги</div>
+            <div class="row">
+              <input id="am_id" placeholder="ID игрока" />
+              <input id="am_sum" placeholder="Сумма (можно -)" />
+            </div>
+            <button id="am_give">Выдать</button>
+          </div>
+
+          <div class="box" style="margin-top:10px">
+            <div class="h">Телепорт XYZ</div>
+            <div class="row">
+              <input id="tp_x" placeholder="X" />
+              <input id="tp_y" placeholder="Y" />
+              <input id="tp_z" placeholder="Z" />
+            </div>
+            <button id="tp_go">Телепорт</button>
+          </div>
+
+          <div class="box" style="margin-top:10px">
+            <div class="h">Кик</div>
+            <div class="row">
+              <input id="k_id" placeholder="ID игрока" />
+            </div>
+            <button id="k_go">Кикнуть</button>
+          </div>
+
+          <div class="box" style="margin-top:10px">
+            <div class="h">Бан</div>
+            <div class="row">
+              <input id="b_id" placeholder="ID игрока" />
+              <input id="b_min" placeholder="Минут (0=навсегда)" />
+            </div>
+            <input id="b_reason" placeholder="Причина" maxlength="120" />
+            <button id="b_go">Забанить</button>
+          </div>
+
+          <div class="hint">Вкладка видна только если admin_level >= 10.</div>
+        </div>
+      </div>
+
+      <div class="bottom">Закрытие только F3.</div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
